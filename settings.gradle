@@ -1,0 +1,2 @@
+rootProject.name = "MathLock"
+include ':app'

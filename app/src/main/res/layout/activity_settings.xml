@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/screen_bg">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="vertical" android:padding="20dp">
+
+    <!-- Child name -->
+    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginBottom="20dp"
+        android:hint="اسم الطفل" style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+      <com.google.android.material.textfield.TextInputEditText android:id="@+id/etChildName"
+          android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:inputType="textPersonName" android:textSize="16sp" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Age -->
+    <androidx.cardview.widget.CardView android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginBottom="16dp"
+        app:cardCornerRadius="16dp" app:cardElevation="0dp" app:cardBackgroundColor="@color/card_bg">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="🎂 عمر الطفل" android:textSize="14sp" android:textColor="@color/text_secondary"
+            android:layout_marginBottom="4dp" />
+        <TextView android:id="@+id/tvAgeDisplay" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="16sp"
+            android:fontFamily="sans-serif-medium" android:textColor="@color/text_primary"
+            android:layout_marginBottom="8dp" android:text="8 سنوات" />
+        <SeekBar android:id="@+id/seekerAge" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:max="14" android:progress="4"
+            android:progressTint="@color/primary_purple" android:thumbTint="@color/primary_purple" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="4dp">
+          <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+              android:layout_weight="1" android:text="4 سنوات" android:textSize="11sp"
+              android:textColor="@color/text_secondary" />
+          <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+              android:layout_weight="1" android:text="18 سنة" android:textSize="11sp"
+              android:textColor="@color/text_secondary" android:gravity="end" />
+        </LinearLayout>
+      </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Timer interval -->
+    <androidx.cardview.widget.CardView android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginBottom="16dp"
+        app:cardCornerRadius="16dp" app:cardElevation="0dp" app:cardBackgroundColor="@color/card_bg">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="⏱ التمرين كل..." android:textSize="14sp" android:textColor="@color/text_secondary"
+            android:layout_marginBottom="4dp" />
+        <TextView android:id="@+id/tvTimerDisplay" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="16sp"
+            android:fontFamily="sans-serif-medium" android:textColor="@color/text_primary"
+            android:layout_marginBottom="8dp" android:text="كل 10 دقائق" />
+        <SeekBar android:id="@+id/seekerTimer" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:max="6" android:progress="1"
+            android:progressTint="@color/accent_orange" android:thumbTint="@color/accent_orange" />
+      </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Questions to unlock -->
+    <androidx.cardview.widget.CardView android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginBottom="16dp"
+        app:cardCornerRadius="16dp" app:cardElevation="0dp" app:cardBackgroundColor="@color/card_bg">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="🧩 عدد الأسئلة للفتح" android:textSize="14sp"
+            android:textColor="@color/text_secondary" android:layout_marginBottom="4dp" />
+        <TextView android:id="@+id/tvQuestionsDisplay" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="16sp"
+            android:fontFamily="sans-serif-medium" android:textColor="@color/text_primary"
+            android:layout_marginBottom="8dp" android:text="1 سؤال" />
+        <SeekBar android:id="@+id/seekerQuestions" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:max="4" android:progress="0"
+            android:progressTint="@color/accent_green" android:thumbTint="@color/accent_green" />
+      </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- New PIN -->
+    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginBottom="24dp"
+        android:hint="رمز جديد للوالدين (4 أرقام)" style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        app:endIconMode="password_toggle">
+      <com.google.android.material.textfield.TextInputEditText android:id="@+id/etNewPin"
+          android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:inputType="numberPassword" android:maxLength="4" android:textSize="16sp" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnSave"
+        android:layout_width="match_parent" android:layout_height="60dp"
+        android:text="💾  حفظ الإعدادات" android:textSize="16sp"
+        android:fontFamily="sans-serif-medium" app:cornerRadius="16dp"
+        android:backgroundTint="@color/primary_purple" />
+
+  </LinearLayout>
+</ScrollView>

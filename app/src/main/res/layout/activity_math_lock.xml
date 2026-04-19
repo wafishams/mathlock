@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/lock_bg"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+  <LinearLayout
+      android:id="@+id/mainContainer"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:padding="20dp"
+      android:gravity="center_horizontal">
+
+    <!-- Header row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="4dp">
+
+      <TextView
+          android:id="@+id/tvChildName"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:textColor="#FFFFFF"
+          android:textSize="17sp"
+          android:fontFamily="sans-serif-medium"
+          android:text="مرحباً!"/>
+
+      <TextView
+          android:id="@+id/tvStreak"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:background="@drawable/bg_pill_orange"
+          android:paddingStart="12dp" android:paddingEnd="12dp"
+          android:paddingTop="5dp" android:paddingBottom="5dp"
+          android:textColor="#FFFFFF"
+          android:textSize="13sp"
+          android:fontFamily="sans-serif-medium"
+          android:text="🔥 0"/>
+    </LinearLayout>
+
+    <!-- Age group -->
+    <TextView
+        android:id="@+id/tvAgeGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start"
+        android:background="@drawable/bg_pill_purple"
+        android:paddingStart="12dp" android:paddingEnd="12dp"
+        android:paddingTop="4dp" android:paddingBottom="4dp"
+        android:textColor="#FFFFFF"
+        android:textSize="12sp"
+        android:layout_marginBottom="12dp"
+        android:text="🦊 المستوى"/>
+
+    <!-- Reason -->
+    <TextView
+        android:id="@+id/tvReason"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textColor="#CCFFFFFF"
+        android:textSize="14sp"
+        android:layout_marginBottom="16dp"
+        android:text="🔒 حل المسألة"/>
+
+    <!-- Question card -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardQuestion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="18dp"
+        app:cardCornerRadius="22dp"
+        app:cardElevation="0dp"
+        app:cardBackgroundColor="#FF6D00">
+
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:orientation="vertical"
+          android:gravity="center"
+          android:padding="26dp">
+
+        <TextView
+            android:id="@+id/tvQuestionEmoji"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="36sp"
+            android:text="⭐"/>
+
+        <TextView
+            android:id="@+id/tvQuestion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="#FFFFFF"
+            android:textSize="40sp"
+            android:fontFamily="sans-serif-black"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp"
+            android:text="? + ? = ?"/>
+      </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Answer box -->
+    <EditText
+        android:id="@+id/etAnswer"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/bg_answer_input"
+        android:hint="اكتب الجواب"
+        android:inputType="number"
+        android:textSize="26sp"
+        android:gravity="center"
+        android:fontFamily="sans-serif-black"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#66FFFFFF"
+        android:maxLength="6"
+        android:imeOptions="actionDone"
+        android:padding="8dp"/>
+
+    <!-- Feedback -->
+    <TextView
+        android:id="@+id/tvFeedback"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:gravity="center"
+        android:textSize="15sp"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="#00E676"
+        android:minHeight="24dp"
+        android:visibility="invisible"/>
+
+    <!-- Check button -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCheck"
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:layout_marginBottom="14dp"
+        android:text="✓  تحقق من الجواب"
+        android:textSize="17sp"
+        android:fontFamily="sans-serif-black"
+        android:backgroundTint="#00C853"
+        app:cornerRadius="16dp"/>
+
+    <!-- Numpad 3x4 -->
+    <GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:columnCount="4"
+        android:rowCount="3"
+        android:layout_marginBottom="16dp">
+
+      <com.google.android.material.button.MaterialButton
+          android:id="@+id/btn1" style="@style/NumpadButton"
+          android:text="1" android:layout_columnWeight="1" android:layout_rowWeight="1"
+          android:layout_width="0dp" android:layout_height="wrap_content"/>
+      <com.google.android.material.button.MaterialButton
+          android:id="@+id/btn2" style="@style/NumpadButton"
+          android:text="2" android:layout_columnWeight="1" android:layout_rowWeight="1"
+          android:layout_width="0dp" android:layout_height="wrap_content"/>
+      <com.google.android.material.button.MaterialButton
+          android:id="@+id/btn3" style="@style/NumpadButton"
+          android:text="3" android:layout_columnWeight="1" android:layout_rowWeight="1"
+          android:layout_width="0dp" android:layout_height="wrap_content"/>
+      <com.google.android.material.button.MaterialButton
+          android:id="@+id/btnDel" style="@style/NumpadButtonDel"
+          android:text="⌫" android:layout_columnWeight="1" android:layout_rowWeight="1"
+          android:layout_width="0dp" android:layout_height="wrap_content"/>
+
+      <com.google.android.material.button.MaterialButton
+          android:id="@+id/btn4" style="@style/NumpadButton"
+          android:text="4" android:layout_columnWeight="1" android:layout_rowWeight="1"
+          android:layout_width="0dp" android:layout_height="wrap_content"/>
+      <com.google.android.material.button.MaterialButton
+          android:id="@+id/btn5" style="@style/NumpadButton"
+          android:text="5" android:layout_columnWeight="1" android:layout_rowWeight="1"
+          android:layout_width="0dp" android:layout_height="wrap_content"/>
+      <com.google.android.material.button.MaterialButton
+          android:id="@+id/btn6" style="@style/NumpadButton"
+          android:text="6" android:layout_columnWeight="1" android:layout_rowWeight="1"
+          android:layout_width="0dp" android:layout_height="wrap_content"/>
+      <com.google.android.material.button.MaterialButton
+          android:id="@+id/btnClear" style="@style/NumpadButtonDel"
+          android:text="C" android:layout_columnWeight="1" android:layout_rowWeight="1"
+          android:layout_width="0dp" android:layout_height="wrap_content"/>
+
+      <com.google.android.material.button.MaterialButton
+          android:id="@+id/btn7" style="@style/NumpadButton"
+          android:text="7" android:layout_columnWeight="1" android:layout_rowWeight="1"
+          android:layout_width="0dp" android:layout_height="wrap_content"/>
+      <com.google.android.material.button.MaterialButton
+          android:id="@+id/btn8" style="@style/NumpadButton"
+          android:text="8" android:layout_columnWeight="1" android:layout_rowWeight="1"
+          android:layout_width="0dp" android:layout_height="wrap_content"/>
+      <com.google.android.material.button.MaterialButton
+          android:id="@+id/btn9" style="@style/NumpadButton"
+          android:text="9" android:layout_columnWeight="1" android:layout_rowWeight="1"
+          android:layout_width="0dp" android:layout_height="wrap_content"/>
+      <com.google.android.material.button.MaterialButton
+          android:id="@+id/btn0" style="@style/NumpadButton"
+          android:text="0" android:layout_columnWeight="1" android:layout_rowWeight="1"
+          android:layout_width="0dp" android:layout_height="wrap_content"/>
+    </GridLayout>
+
+    <!-- Stats row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginBottom="16dp">
+
+      <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+          android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#88FFFFFF" android:textSize="11sp" android:text="اليوم"/>
+        <TextView android:id="@+id/tvTodaySolved"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#FFFFFF" android:textSize="18sp"
+            android:fontFamily="sans-serif-black" android:text="0 ✅"/>
+      </LinearLayout>
+
+      <View android:layout_width="1dp" android:layout_height="32dp"
+          android:background="#44FFFFFF"/>
+
+      <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+          android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#88FFFFFF" android:textSize="11sp" android:text="أفضل سلسلة"/>
+        <TextView android:id="@+id/tvBestStreak"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#FFFFFF" android:textSize="18sp"
+            android:fontFamily="sans-serif-black" android:text="0 🏆"/>
+      </LinearLayout>
+    </LinearLayout>
+
+  </LinearLayout>
+</ScrollView>

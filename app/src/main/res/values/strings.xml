@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MathLock</string>
+    <string name="accessibility_description">يراقب التطبيق فتح التطبيقات الأخرى ويعرض تمرين رياضي للطفل قبل الاستخدام</string>
+    <string name="answer_hint">اكتب الجواب</string>
+    <string name="check_answer">✓ تحقق من الجواب</string>
+</resources>
